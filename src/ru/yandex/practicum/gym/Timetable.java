@@ -77,7 +77,7 @@ public class Timetable {
                 for (TrainingSession session : sessions) {
                   Coach coach = session.getCoach();
                   String coachKey = coach.getSurname() + " " + coach.getName() + " " + coach.getMiddleName();
-                  coachCount.put(coachKey, coachCount.getOrDefault(coachKey,0)+1);
+                  coachCount.put(coachKey, coachCount.getOrDefault(coachKey,0) + 1);
                 }
             }
         }
