@@ -4,7 +4,7 @@ import java.util.*;
 
 public class Timetable {
 
-    private HashMap<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
+    private Map<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
 
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
@@ -22,6 +22,7 @@ public class Timetable {
         for (TrainingSession existing : timetable.get(day).get(time)) {
             if (existing.getCoach().equals(coach)) {
                 System.out.println("Тренер " + coach.getSurname() + " " + coach.getName() + " в это время уже занят.");
+                return;
             }
         }
         timetable.get(day).get(time).add(trainingSession);
